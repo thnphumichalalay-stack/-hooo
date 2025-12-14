@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>เที่ยวบางแสน — แนะนำที่เที่ยว</title>
+<style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--accent:#0ea5a4;--muted:#6b7280}
+    /* ให้กล่องคอมเม้นเลื่อนขึ้นลงได้ */
+.review-list {
+    max-height: 260px;   /* กำหนดความสูงของกล่อง */
+    overflow-y: auto;    /* เปิด Scrollbar ด้านข้าง */
+    padding-right: 6px;  /* กันไม่ให้ข้อความชิดจนเกินไป */
+}
+
+/* Scrollbar เฉพาะในกล่อง .review-list */
+.review-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.review-list::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.review-list::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+
+.review-list::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,#06a0d4ee, #0891b2cc);color:#fff;padding:28px 20px;text-align:center}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0;color:rgba(255,255,255,0.9)}
+    header a {display: inline-block;
+    background: linear-gradient(135deg, #0682d4, #0891b2);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    
+}
+.back-btn:hover {
+    background: linear-gradient(135deg, #0891b2, #0e7490);
+    transform: translateY(4px);
+}
+    .container{max-width:1100px;margin:24px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card-body{padding:14px;flex:1;display:flex;flex-direction:column}
+    .title-row{display:flex;align-items:center;justify-content:space-between}
+    h2{font-size:1.05rem;margin:0 0 8px}
+    .meta{font-size:0.85rem;color:var(--muted)}
+    .desc{margin:10px 0 12px;color:#334155;font-size:0.95rem;line-height:1.45}
+    .buttons{display:flex;gap:8px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.secondary{background:#eef2f7;color:#0f172a}
+    /* Reviews */
+    .reviews{margin-top:12px}
+    .review-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+    .review-item{background:#fbfdff;border-radius:8px;padding:8px;font-size:0.95rem;border:1px solid #eef2f6}
+    .stars{display:inline-block;margin-left:6px;color:#e5f50b;font-weight:700}
+    /* rating input style */
+    .rating{direction:rtl;unicode-bidi:bidi-override;display:inline-block}
+    .rating input{display:none}
+    .rating label{font-size:20px;padding:0 4px;cursor:pointer}
+    .rating label:before{content:'☆'}
+    .rating input:checked ~ label:before, .rating label:hover, .rating label:hover ~ label:before{content:'★'}
+    .review-form{display:flex;flex-direction:column;gap:8px}
+    textarea{min-height:70px;padding:8px;border-radius:8px;border:1px solid #e6eef6;font-family:inherit}
+    small{color:var(--muted)}
+    footer{padding:20px;text-align:center;color:var(--muted);font-size:0.9rem}
+    /* responsive */
+    @media (max-width:420px){header h1{font-size:1.2rem}}
+
+
+    
+  </style>
+</head>
+<body>
+<header>
+<h1>เที่ยวบางแสน — แนะนำ 10 สถานที่สำคัญ</h1>
+<p>รวมข้อมูลสั้น ๆ รูปภาพ และช่องคอมเมนท์ + ให้ดาว ให้ผู้เยี่ยมชมแสดงความคิดเห็นได้</p>
+<!-- Navigation Menu -->
+<nav>
+<a href="beach.html">ย้อนกลับ</a>
+</nav>
+</header>
+<div class="container">
+<div class="grid" id="places">
+<!-- card template repeated for 10 places -->
+<article class="card" data-id="wonnapa">
+  <div class="media-grid">
+    <img alt="หาดวอนนภา" src="image/wonnapa.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="วิดีโอ/wonnapa.mp4" type="video/mp4"/>
+</video>
+</div>
+<div class="card-body">
+<div class="title-row">
+<h2>หาดวอนนภา</h2>
+<div class="meta">ชายหาดเงียบสงบ เหมาะเล่นน้ำและถ่ายรูป</div>
+</div>
+<p class="desc">หาดเล็ก ๆ เงียบสงบ น้ำใส และวิวพระอาทิตย์ตกที่สวยงาม เหมาะสำหรับครอบครัวและคู่รัก</p>
+<div class="reviews" id="reviews-wonnapa">
+   <div class="comment-count" id="count-wonnapa">0 ความคิดเห็น</div>
+<form class="review-form" data-place="wonnapa"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="w-r5" name="rating-wonnapa" type="radio" value="5"/><label for="w-r5" title="5 ดาว"> </label>
+<input id="w-r4" name="rating-wonnapa" type="radio" value="4"/><label for="w-r4" title="4 ดาว"> </label>
+<input id="w-r3" name="rating-wonnapa" type="radio" value="3"/><label for="w-r3" title="3 ดาว"> </label>
+<input id="w-r2" name="rating-wonnapa" type="radio" value="2"/><label for="w-r2" title="2 ดาว"> </label>
+<input id="w-r1" name="rating-wonnapa" type="radio" value="1"/><label for="w-r1" title="1 ดาว"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ... (สูงสุด 300 ตัวอักษร)"></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-wonnapa"></div>
+</div>
+</div>
+</article>
+<!-- แหลมแท่น -->
+<article class="card" data-id="laem-taen">
+<img alt="แหลมแท่น" src="image/laem-taen.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/laem-taen.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>แหลมแท่น</h2>
+<div class="meta">จุดชมวิว ตกปลา และแลนด์มาร์กถ่ายรูป</div>
+</div>
+<p class="desc">แหลมยื่นออกไปในทะเล มีทางเดินและวิวทะเลเปิด เหมาะสำหรับเดินเล่นและชมวิวพระอาทิตย์ตก</p>
+<div class="reviews" id="reviews-laem-taen">
+  <div class="comment-count" id="count-laem-taen">0 ความคิดเห็น</div>
+<form class="review-form" data-place="laem-taen"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="lt-r5" name="rating-laem-taen" type="radio" value="5"/><label for="lt-r5"> </label>
+<input id="lt-r4" name="rating-laem-taen" type="radio" value="4"/><label for="lt-r4"> </label>
+<input id="lt-r3" name="rating-laem-taen" type="radio" value="3"/><label for="lt-r3"> </label>
+<input id="lt-r2" name="rating-laem-taen" type="radio" value="2"/><label for="lt-r2"> </label>
+<input id="lt-r1" name="rating-laem-taen" type="radio" value="1"/><label for="lt-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-laem-taen"></div>
+</div>
+</div>
+</article>
+<!-- เขาสามมุข -->
+<article class="card" data-id="khao-sam-muk">
+<img alt="เขาสามมุข" src="image/khao-sam-muk.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/khaosammuk.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>เขาสามมุข</h2>
+<div class="meta">สถานที่ศักดิ์สิทธิ์และจุดชมวิว</div>
+</div>
+<p class="desc">เขาสามมุขมีศาลเจ้าพร้อมวิวทะเล สามารถเดินขึ้นไปชมวิวและถ่ายรูปมุมสูงของบางแสน</p>
+<div class="reviews" id="reviews-khao-sam-muk">
+  <div class="comment-count" id="count-khao-sam-muk">0 ความคิดเห็น</div>
+<form class="review-form" data-place="khao-sam-muk"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="k-r5" name="rating-khao-sam-muk" type="radio" value="5"/><label for="k-r5"> </label>
+<input id="k-r4" name="rating-khao-sam-muk" type="radio" value="4"/><label for="k-r4"> </label>
+<input id="k-r3" name="rating-khao-sam-muk" type="radio" value="3"/><label for="k-r3"> </label>
+<input id="k-r2" name="rating-khao-sam-muk" type="radio" value="2"/><label for="k-r2"> </label>
+<input id="k-r1" name="rating-khao-sam-muk" type="radio" value="1"/><label for="k-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-khao-sam-muk"></div>
+</div>
+</div>
+</article>
+<!-- พิพิธภัณฑ์วิทยาศาสตร์ทางทะเล ม.บูรพา -->
+<article class="card" data-id="marine-museum">
+<img alt="พิพิธภัณฑ์วิทยาศาสตร์ทางทะเล" src="image/marine-museum.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/marin.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>พิพิธภัณฑ์วิทยาศาสตร์ทางทะเล ม.บูรพา</h2>
+<div class="meta">เรียนรู้ชีวิตทางทะเล เหมาะพาเด็กมาเที่ยว</div>
+</div>
+<p class="desc">พิพิธภัณฑ์จัดแสดงสัตว์ทะเล ตัวอย่าง และนิทรรศการความรู้เกี่ยวกับระบบนิเวศชายฝั่ง</p>
+<div class="reviews" id="reviews-marine-museum">
+  <div class="comment-count" id="count-marine-museum">0 ความคิดเห็น</div>
+<form class="review-form" data-place="marine-museum"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="mm-r5" name="rating-marine-museum" type="radio" value="5"/><label for="mm-r5"> </label>
+<input id="mm-r4" name="rating-marine-museum" type="radio" value="4"/><label for="mm-r4"> </label>
+<input id="mm-r3" name="rating-marine-museum" type="radio" value="3"/><label for="mm-r3"> </label>
+<input id="mm-r2" name="rating-marine-museum" type="radio" value="2"/><label for="mm-r2"> </label>
+<input id="mm-r1" name="rating-marine-museum" type="radio" value="1"/><label for="mm-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-marine-museum"></div>
+</div>
+</div>
+</article>
+<!-- ถนนคนเดินบางแสน -->
+<article class="card" data-id="walking-street">
+<img alt="ถนนคนเดินบางแสน" src="image/walking-street.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/walkingstreet.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>ถนนคนเดินบางแสน (Bangsaen Walking Street)</h2>
+<div class="meta">แหล่งช้อป ชิม ชิล ยามเย็น</div>
+</div>
+<p class="desc">ตลาดยามเย็น มีของกิน ของขาย และกิจกรรมแสดงผลงานจากชุมชน เหมาะเดินเล่นกับเพื่อน</p>
+<div class="reviews" id="reviews-walking-street">
+  <div class="comment-count" id="count-walking-street">0 ความคิดเห็น</div>
+<form class="review-form" data-place="walking-street"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="ws-r5" name="rating-walking-street" type="radio" value="5"/><label for="ws-r5"> </label>
+<input id="ws-r4" name="rating-walking-street" type="radio" value="4"/><label for="ws-r4"> </label>
+<input id="ws-r3" name="rating-walking-street" type="radio" value="3"/><label for="ws-r3"> </label>
+<input id="ws-r2" name="rating-walking-street" type="radio" value="2"/><label for="ws-r2"> </label>
+<input id="ws-r1" name="rating-walking-street" type="radio" value="1"/><label for="ws-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-walking-street"></div>
+</div>
+</div>
+</article>
+<!-- หาดบางแสน -->
+<article class="card" data-id="bangsaen-beach">
+<img alt="หาดบางแสน" src="image/bangsaen-beach.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/bangseanbeach.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>หาดบางแสน</h2>
+<div class="meta">ชายหาดหลักของบางแสน นักท่องเที่ยวคึกคัก</div>
+</div>
+<p class="desc">หาดยาว มีร้านอาหาร บริการเช่าที่นั่งเล่น และกิจกรรมทางน้ำ เหมาะสำหรับผู้ที่ชอบบรรยากาศคึกคัก</p>
+<div class="reviews" id="reviews-bangsaen-beach">
+  <div class="comment-count" id="count-bangsaen-beach">0 ความคิดเห็น</div>
+<form class="review-form" data-place="bangsaen-beach"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="bb-r5" name="rating-bangsaen-beach" type="radio" value="5"/><label for="bb-r5"> </label>
+<input id="bb-r4" name="rating-bangsaen-beach" type="radio" value="4"/><label for="bb-r4"> </label>
+<input id="bb-r3" name="rating-bangsaen-beach" type="radio" value="3"/><label for="bb-r3"> </label>
+<input id="bb-r2" name="rating-bangsaen-beach" type="radio" value="2"/><label for="bb-r2"> </label>
+<input id="bb-r1" name="rating-bangsaen-beach" type="radio" value="1"/><label for="bb-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-bangsaen-beach"></div>
+</div>
+</div>
+</article>
+<!-- ศาลเจ้าแม่สามมุข -->
+<article class="card" data-id="samanuk-shrine">
+<img alt="ศาลเจ้าแม่สามมุข" src="image/samanuk-shrine.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="วิดีโอ/khaosammuk.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>ศาลเจ้าแม่สามมุข</h2>
+<div class="meta">ศาลเจ้าเก่าแก่ ชาวบ้านมากราบไหว้</div>
+</div>
+<p class="desc">ศาลเจ้าแม่ที่ชาวบางแสนศรัทธา บรรยากาศสงบ และมักมีงานประเพณีตามฤดูกาล</p>
+<div class="reviews" id="reviews-samanuk-shrine">
+  <div class="comment-count" id="count-samanuk-shrine">0 ความคิดเห็น</div>
+<form class="review-form" data-place="samanuk-shrine"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="ss-r5" name="rating-samanuk-shrine" type="radio" value="5"/><label for="ss-r5"> </label>
+<input id="ss-r4" name="rating-samanuk-shrine" type="radio" value="4"/><label for="ss-r4"> </label>
+<input id="ss-r3" name="rating-samanuk-shrine" type="radio" value="3"/><label for="ss-r3"> </label>
+<input id="ss-r2" name="rating-samanuk-shrine" type="radio" value="2"/><label for="ss-r2"> </label>
+<input id="ss-r1" name="rating-samanuk-shrine" type="radio" value="1"/><label for="ss-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-samanuk-shrine"></div>
+</div>
+</div>
+</article>
+<!-- ตลาดปลาบางแสน -->
+<article class="card" data-id="fish-market">
+<img alt="ตลาดปลาบางแสน" src="image/fish-market.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/fishmarket.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>ตลาดปลาบางแสน</h2>
+<div class="meta">ตลาดสดทะเล ของสดจากเรือชาวประมง</div>
+</div>
+<p class="desc">ตลาดที่มีปลาสด อาหารทะเลและของฝาก เหมาะสำหรับคนชอบเลือกซื้อของทะเลสด ๆ</p>
+<div class="reviews" id="reviews-fish-market">
+  <div class="comment-count" id="count-fish-market">0 ความคิดเห็น</div>
+<form class="review-form" data-place="fish-market"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="fm-r5" name="rating-fish-market" type="radio" value="5"/><label for="fm-r5"> </label>
+<input id="fm-r4" name="rating-fish-market" type="radio" value="4"/><label for="fm-r4"> </label>
+<input id="fm-r3" name="rating-fish-market" type="radio" value="3"/><label for="fm-r3"> </label>
+<input id="fm-r2" name="rating-fish-market" type="radio" value="2"/><label for="fm-r2"> </label>
+<input id="fm-r1" name="rating-fish-market" type="radio" value="1"/><label for="fm-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-fish-market"></div>
+</div>
+</div>
+</article>
+<!-- The Park In Market -->
+<article class="card" data-id="park-in-market">
+<img alt="The Park In Market" src="image/park-in-market.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/parkin.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>The Park In Market (บางแสน)</h2>
+<div class="meta">ตลาดนัดสไตล์สวนสวย มีร้านคาเฟ่และของแต่งบ้าน</div>
+</div>
+<p class="desc">บรรยากาศเป็นกันเอง เหมาะสำหรับถ่ายรูป มีร้านอาหารและร้านกาแฟน่ารัก ๆ</p>
+<div class="reviews" id="reviews-park-in-market">
+  <div class="comment-count" id="count-park-in-market">0 ความคิดเห็น</div>
+<form class="review-form" data-place="park-in-market"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="pm-r5" name="rating-park-in-market" type="radio" value="5"/><label for="pm-r5"> </label>
+<input id="pm-r4" name="rating-park-in-market" type="radio" value="4"/><label for="pm-r4"> </label>
+<input id="pm-r3" name="rating-park-in-market" type="radio" value="3"/><label for="pm-r3"> </label>
+<input id="pm-r2" name="rating-park-in-market" type="radio" value="2"/><label for="pm-r2"> </label>
+<input id="pm-r1" name="rating-park-in-market" type="radio" value="1"/><label for="pm-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-park-in-market"></div>
+</div>
+</div>
+</article>
+<!-- ตลาดนัดวอนนา พาร์ค -->
+<article class="card" data-id="wonna-park-market">
+<img alt="ตลาดนัดวอนนา พาร์ค" src="image/wonna-park-market.jpg"/>
+<video controls="" style="width:100%; margin-top:10px; border-radius:10px;">
+<source src="video/wonnapark.mp4" type="video/mp4"/>
+</video>
+<div class="card-body">
+<div class="title-row">
+<h2>ตลาดนัดวอนนา พาร์ค</h2>
+<div class="meta">ตลาดนัดยามเย็นในสวน มีสินค้าหัตถกรรมและอาหาร</div>
+</div>
+<p class="desc">ตลาดนัดเล็ก ๆ ในบรรยากาศสวน เหมาะมานั่งพักผ่อนและช้อปของดีท้องถิ่น</p>
+<div class="reviews" id="reviews-wonna-park-market">
+  <div class="comment-count" id="count-wonna-park-market">0 ความคิดเห็น</div>
+<form class="review-form" data-place="wonna-park-market"><input maxlength="50" name="username" placeholder="ชื่อของคุณ..." style="padding:8px;border-radius:8px;border:1px solid #e6eef6;" type="text"/>
+
+<div>
+<label>ให้คะแนน: </label>
+<span class="rating">
+<input id="wp-r5" name="rating-wonna-park-market" type="radio" value="5"/><label for="wp-r5"> </label>
+<input id="wp-r4" name="rating-wonna-park-market" type="radio" value="4"/><label for="wp-r4"> </label>
+<input id="wp-r3" name="rating-wonna-park-market" type="radio" value="3"/><label for="wp-r3"> </label>
+<input id="wp-r2" name="rating-wonna-park-market" type="radio" value="2"/><label for="wp-r2"> </label>
+<input id="wp-r1" name="rating-wonna-park-market" type="radio" value="1"/><label for="wp-r1"> </label>
+</span>
+</div>
+<textarea maxlength="300" name="comment" placeholder="เขียนรีวิวของคุณ..."></textarea>
+<input type="file" name="image" accept="image/*" style="margin-top:5px;">
+<small>อัปโหลดรูปได้ 1 รูป</small>
+<div style="display:flex;gap:8px;align-items:center;">
+<button class="btn" onclick="submitReview(event)" type="button">ส่งรีวิว</button>
+<button class="btn secondary" onclick="clearForm(this)" type="button">ล้าง</button>
+</div>
+</form>
+<div class="review-list" id="list-wonna-park-market"></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+<footer>
+    สร้างโดย — เทมเพลตเว็บไซต์แนะนำสถานที่บางแสน • ปรับแต่งรูป สี ข้อความ หรือเพิ่มฟีเจอร์ได้
+  </footer>
+<script>// ----------------------
+// ระบบรีวิว + ลบรีวิว + ชื่อผู้ใช้
+// ----------------------
+function updateCommentCount(placeId) {
+    const list = document.getElementById(`list-${placeId}`);
+    const countBox = document.getElementById(`count-${placeId}`);
+    const count = list.children.length;
+    countBox.textContent = `${count} ความคิดเห็น`;
+}
+function getStorage() {
+  try { return JSON.parse(localStorage.getItem('bs_reviews') || '{}'); }
+  catch(e){ return {}; }
+}
+function saveStorage(obj){ localStorage.setItem('bs_reviews', JSON.stringify(obj)); }
+
+
+// ⭐⭐ ฟังก์ชันเซฟรีวิว + รูป Base64
+function saveReview(place, name, rating, comment, imageBase64){
+    const storage = getStorage();
+    if(!storage[place]) storage[place] = [];
+
+    storage[place].unshift({
+      name,
+      rating,
+      comment,
+      image: imageBase64,   
+      date: new Date().toISOString()
+    });
+
+    saveStorage(storage);
+    renderReviews(place);
+}
+function submitReview(e){
+  const form = e.currentTarget.closest('form');
+  const place = form.dataset.place;
+  const name = form.querySelector('input[name="username"]').value.trim();
+  const comment = form.querySelector('textarea').value.trim();
+
+  // ดึงคะแนน
+  const ratingInputs = form.querySelectorAll('input[type=radio]');
+  let rating = 0;
+  ratingInputs.forEach(r=>{ if(r.checked) rating = parseInt(r.value) });
+
+  if(!name){
+    alert("กรุณากรอกชื่อผู้รีวิว");
+    return;
+  }
+  if(!rating && !comment){
+    alert('โปรดให้คะแนนหรือเขียนรีวิวอย่างน้อย 1 อย่าง');
+    return;
+  }
+  const file = form.querySelector('input[name="image"]').files[0];
+  // ถ้ามีรูป — อ่านเป็น Base64
+  if(file){
+      const reader = new FileReader();
+      reader.onload = function(ev){
+          saveReview(place, name, rating, comment, ev.target.result);
+          form.reset();
+      }
+      reader.readAsDataURL(file);
+  } 
+  else {
+      saveReview(place, name, rating, comment, null);
+      form.reset();
+  }
+
+
+  
+}
+
+function clearForm(btn){ 
+  const form = btn.closest('form'); 
+  form.reset(); 
+}
+
+function deleteReview(place, index){
+  if(!confirm("ต้องการลบรีวิวนี้หรือไม่?")) return;
+
+  const storage = getStorage();
+  storage[place].splice(index,1);
+  saveStorage(storage);
+  renderReviews(place);
+}
+
+function renderReviews(place){
+  const storage = getStorage();
+  const listEl = document.getElementById('list-' + place);
+  if(!listEl) return;
+
+  listEl.innerHTML = '';
+  const arr = storage[place] || [];
+
+  if(arr.length === 0){
+    listEl.innerHTML = '<small>ยังไม่มีรีวิวสำหรับสถานที่นี้</small>';
+    return;
+  }
+
+  arr.forEach((r, i)=>{
+    const div = document.createElement('div');
+    div.className = 'review-item';
+
+    const date = new Date(r.date).toLocaleString('th-TH');
+    const stars = r.rating ? '★'.repeat(r.rating) : '—';
+
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${escapeHtml(r.name)}</strong>
+        <button onclick="deleteReview('${place}', ${i})"
+          style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;cursor:pointer">
+          ลบ
+        </button>
+      </div>
+
+      <div style="margin-top:4px;color:#f59e0b;font-size:1.1rem">${stars}</div>
+
+      <div style="margin-top:6px">${escapeHtml(r.comment)}</div>
+       ${
+    r.image 
+      ? `<img src="${r.image}" style="margin-top:8px;width:100%;max-height:200px;object-fit:cover;border-radius:8px;">`
+      : ''
+  }
+
+
+      <div style="margin-top:6px;color:#6b7280;font-size:0.85rem">${date}</div>
+    `;
+
+    listEl.appendChild(div);
+  });
+  updateCommentCount(place);
+}
+
+function escapeHtml(s){ 
+  if(!s) return ''; 
+  return s
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+// โหลดรีวิวทั้งหมดเมื่อเปิดเว็บ
+document.addEventListener('DOMContentLoaded', ()=>{
+  const lists = document.querySelectorAll('[id^="list-"]');
+  lists.forEach(el=>{
+    const place = el.id.replace(/^list-/,'');
+    renderReviews(place);
+  });
+});
+</script>
+</body>
+</html>
